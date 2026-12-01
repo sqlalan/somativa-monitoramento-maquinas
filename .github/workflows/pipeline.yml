@@ -1,0 +1,40 @@
+name: Pipeline CI - Monitoramento de Maquinas
+
+on:
+  push:
+    branches: [ "main", "develop", "feature/**" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  build-e-testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar o Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Instalar as dependencias com Maven
+        run: mvn -B dependency:go-offline
+
+      - name: Compilar a aplicacao
+        run: mvn -B compile
+
+      - name: Executar os testes com JUnit e MockMvc
+        run: mvn -B test
+
+      - name: Gerar o arquivo jar
+        run: mvn -B package -DskipTests
+
+      - name: Publicar o jar gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoramento-maquinas-jar
+          path: target/*.jar
