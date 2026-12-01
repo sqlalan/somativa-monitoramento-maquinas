@@ -43,6 +43,7 @@
 	</dependencies>
 
 	<build>
+		<testSourceDirectory>tests/java</testSourceDirectory>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
